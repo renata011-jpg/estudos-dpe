@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Estudos DPE/PB</title>
+<meta name="theme-color" content="#0f5a55"><link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<style>
+:root{--bg:#e9f1ee;--card:#fff;--tx:#0e2f2d;--mu:#5b7a77;--pr:#0f5a55;--pr2:#23917f;--ac:#f2a900;--co:#ee6c5b;--er:#d9473a;--ok:#2f9e6b;--bd:#d8e6e2;--soft:#eaf4f1;--sh:0 10px 30px rgba(15,90,85,.10)}
+[data-theme=dark]{--bg:#091817;--card:#112423;--tx:#e6f3f0;--mu:#93b3af;--pr:#46c2ad;--pr2:#2a8c7e;--bd:#1f3a38;--soft:#0d1f1e;--sh:0 10px 30px rgba(0,0,0,.45)}
+*{box-sizing:border-box;margin:0}
+body{font:15px/1.5 Figtree,system-ui,sans-serif;background:var(--bg);color:var(--tx);min-height:100vh;padding-bottom:100px}
+h2,.k,.clock,.ring b{font-family:Fraunces,Georgia,serif}
+nav{position:fixed;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom));display:flex;gap:2px;overflow-x:auto;background:var(--card);border:1px solid var(--bd);border-radius:26px;padding:6px;box-shadow:var(--sh);z-index:9}
+nav button{flex:0 0 auto;min-width:66px;border:0;background:none;color:var(--mu);font-weight:600;font-size:10.5px;font-family:inherit;padding:7px 4px;border-radius:20px;display:flex;flex-direction:column;align-items:center;gap:3px;cursor:pointer;position:relative}
+nav svg{width:22px;height:22px}
+nav button.on{color:#fff;background:linear-gradient(135deg,#0f5a55,#23917f)}
+nav em{position:absolute;top:2px;right:12px;min-width:16px;height:16px;border-radius:9px;background:var(--co);color:#fff;font:700 10px/16px Figtree;text-align:center;font-style:normal;padding:0 4px}
+nav b,nav small{display:none}
+main{max-width:1000px;margin:auto;padding:18px 16px;animation:in .35s ease}
+@keyframes in{from{opacity:0;transform:translateY(8px)}}
+@media(min-width:900px){body{padding:0 0 0 260px}nav{left:0;top:0;bottom:0;right:auto;width:250px;border-radius:0 30px 30px 0;flex-direction:column;overflow:visible;background:linear-gradient(170deg,#0f5a55,#093533 75%);border:0;padding:24px 14px;gap:4px}nav b{display:block;color:#fff;font:700 22px Fraunces,Georgia,serif;padding:0 12px}nav small{display:block;color:#a9d6cf;padding:0 12px 22px;font-size:12.5px}nav button{flex-direction:row;width:100%;font-size:14px;gap:12px;padding:11px 14px;color:#cfe8e3;border-radius:16px}nav button.on{background:rgba(255,255,255,.16);box-shadow:none}nav em{position:static;margin-left:auto}}
+h2{font-size:26px;font-weight:700;margin-bottom:12px;letter-spacing:-.3px}h3{font-size:15px;font-weight:700;margin-bottom:10px}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:22px;padding:16px;box-shadow:var(--sh);margin-bottom:12px}
+.g{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}.g .card{margin:0}
+.hero{position:relative;overflow:hidden;background:linear-gradient(135deg,#0f5a55,#23917f);color:#fff;border:0;border-radius:28px;padding:22px}
+.hero:after{content:"";position:absolute;right:-50px;top:-70px;width:240px;height:240px;border-radius:50%;background:radial-gradient(circle,rgba(242,169,0,.5),transparent 65%)}
+.hero>*{position:relative;z-index:1}.hero .mu{color:#bfe3dc}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{display:inline-flex;gap:6px;align-items:center;background:rgba(255,255,255,.17);border-radius:20px;padding:5px 12px;font-size:13px;font-weight:600}
+.k{font-size:32px;font-weight:700;line-height:1.1}.mu{color:var(--mu);font-size:13px}
+.row{display:flex;gap:8px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.btn{border:0;border-radius:14px;padding:10px 16px;font-weight:600;font-size:14px;font-family:inherit;background:linear-gradient(135deg,#0f5a55,#23917f);color:#fff;cursor:pointer;transition:transform .12s}
+.btn:active{transform:scale(.96)}
+.sm{padding:5px 10px;font-size:13px;border-radius:10px;border:1px solid var(--bd);background:var(--soft);color:var(--tx);cursor:pointer;font-family:inherit}
+.red{color:var(--er)}
+.ic{width:42px;height:42px;border-radius:15px;display:grid;place-items:center;background:var(--soft);color:var(--pr);flex:none}.ic svg{width:22px;height:22px}
+input,select,textarea{font:inherit;color:var(--tx);background:var(--soft);border:1px solid var(--bd);border-radius:12px;padding:9px 11px;max-width:100%}
+textarea{width:100%;min-height:90px}input:focus,select:focus,textarea:focus,button:focus-visible{outline:2px solid var(--pr2);outline-offset:1px}
+.f{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}.f>*{flex:1 1 130px}
+.bar{height:9px;background:var(--bd);border-radius:9px;overflow:hidden;margin:6px 0}.bar i{display:block;height:100%;background:linear-gradient(90deg,#23917f,#f2a900);border-radius:9px;transition:width .5s}
+.ring{--p:0;width:104px;height:104px;border-radius:50%;background:conic-gradient(var(--ac) calc(var(--p)*1%),rgba(255,255,255,.22) 0);display:grid;place-items:center;flex:none}
+.ring b{width:80px;height:80px;border-radius:50%;background:#0d4f4b;display:grid;place-items:center;font-size:22px}
+.ctr{position:absolute;inset:0;display:grid;place-items:center;font:700 16px Fraunces,serif}
+details>summary{list-style:none;cursor:pointer;display:flex;gap:8px;align-items:center}details>summary::-webkit-details-marker{display:none}
+summary small{margin-left:auto;color:var(--mu);font-weight:700}
+.dot{width:10px;height:10px;border-radius:50%;flex:none}.alta{background:var(--co)}.media{background:var(--ac)}.baixa{background:var(--ok)}
+.top{display:flex;gap:6px;align-items:center;padding:8px 0;border-top:1px solid var(--bd);flex-wrap:wrap}.top>span:first-child{flex:1 1 180px}.rd{display:flex;gap:4px;align-items:center}
+.tools{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}
+.clock{font-size:60px;font-weight:700;text-align:center;font-variant-numeric:tabular-nums}
+.seg{display:flex;gap:6px;justify-content:center;margin:8px 0}.seg button{flex:1;max-width:180px}.seg .on{background:var(--pr2);color:#fff;border-color:var(--pr2)}
+.item{display:flex;gap:10px;align-items:flex-start;padding:9px 0;border-top:1px solid var(--bd)}.item input{margin-top:4px;width:18px;height:18px;flex:none;accent-color:#23917f}.item.done span{text-decoration:line-through;opacity:.55}.item span{flex:1}.item .ic{flex:none}
+.heat{display:grid;grid-auto-flow:column;grid-template-rows:repeat(7,1fr);gap:3px;overflow-x:auto}.heat i{width:15px;height:15px;border-radius:5px;background:var(--bd)}
+.heat .l1{background:#cfe8e2}.heat .l2{background:#8fcfc2}.heat .l3{background:#3fa393}.heat .l4{background:#0f5a55}.heat .fu{visibility:hidden}
+.wk{display:flex;gap:8px;height:120px}.wk div{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:5px}.wk i{width:100%;border-radius:10px;background:linear-gradient(#8fd2c6,#23917f)}.wk .t i{background:linear-gradient(#f7cf55,#f2a900)}.wk span{font-size:11px;color:var(--mu);font-weight:600}
+.tl{position:relative;padding-left:26px}.tl:before{content:"";position:absolute;left:8px;top:14px;bottom:14px;width:2px;background:var(--bd)}.tl .item{border:0;position:relative}.tl .item:before{content:"";position:absolute;left:-24px;top:14px;width:12px;height:12px;border-radius:50%;background:var(--card);border:3px solid var(--pr2)}.tl .item.now:before{background:var(--ac);border-color:var(--ac)}
+.ban{display:flex;gap:10px;align-items:center;border-radius:18px;padding:12px 14px;margin-bottom:12px;background:#fff1cc;color:#5a4300;border:1px solid #f1d98c}.ban.red{background:#ffe4df;color:#7a2418;border-color:#f4bdb3}
+.bd{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px}.bd div{text-align:center;padding:12px 6px;border-radius:18px;background:var(--soft);border:1px solid var(--bd);font-size:12px;font-weight:600}.bd div b{display:block;font-size:30px}.bd .off{opacity:.3;filter:grayscale(1)}
+table{width:100%;border-collapse:collapse;font-size:14px}td,th{padding:7px 4px;border-top:1px solid var(--bd);text-align:left}
+.tag{font-size:12px;padding:2px 9px;border-radius:9px;background:var(--soft);border:1px solid var(--bd)}
+a{color:var(--pr2);font-weight:600}
+canvas{max-height:260px}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<nav id="nav"></nav>
+<main id="main"></main>
+<script>
+const $=s=>document.querySelector(s),uid=()=>Math.random().toString(36).slice(2,9);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const dstr=d=>new Date(d.getTime()-d.getTimezoneOffset()*6e4).toISOString().slice(0,10);
+const today=()=>dstr(new Date()),addD=(s,n)=>{const d=new Date(s+'T12:00:00');d.setDate(d.getDate()+n);return dstr(d)};
+const wStart=(d=today())=>addD(d,-((new Date(d+'T12:00:00').getDay()+6)%7));
+const fd=s=>s.split('-').reverse().slice(0,2).join('/');
+const ST=['Não iniciado','Estudando','Teoria concluída','Questões feitas','Revisado'],TY=['Teoria','Questões','Revisão','Leitura de lei'];
+const PR={alta:3,media:2,baixa:1},PL={alta:'Alta',media:'Média',baixa:'Baixa'};
+const CYC=['Língua Portuguesa','Direito Administrativo','Direitos Humanos','Administração Pública Aplicada às Defensorias','Língua Portuguesa','Direitos dos Grupos Vulneráveis','Direito Administrativo','Direito Constitucional','Direitos Humanos','Legislação da Defensoria Pública','Direito do Consumidor','Conhecimentos Jurídicos e Institucionais','Direitos dos Grupos Vulneráveis'];
+const SEED=[
+'Língua Portuguesa|alta|Interpretação e compreensão de textos;Semântica;Figuras de linguagem;Intertextualidade;Discurso direto, indireto e indireto livre;Morfologia;Formação e estrutura das palavras;Pronomes e colocação pronominal;Sintaxe e morfossintaxe;Concordância verbal e nominal;Regência;Crase;Pontuação;Verbos e vozes verbais;Período composto;Redação e reestruturação textual',
+'Direito Administrativo|alta|Direito Administrativo: conceito e regime jurídico;Administração Pública;Princípios administrativos;Poderes da Administração;Controle da Administração e transparência;Administração Direta e Indireta;Atos administrativos;Licitações (Lei 14.133/2021);Contratos administrativos;Serviços públicos;Bens públicos;Agentes públicos;Atribuições administrativas da Defensoria;Regime previdenciário e responsabilidade dos agentes;Responsabilidade extracontratual do Estado;Intervenção do Estado na propriedade;Controle e improbidade (Leis 8.429/92 e 14.230/21)',
+'Direitos Humanos|alta|Origem e evolução histórica;Direito Internacional dos Direitos Humanos;Sistema Internacional de Proteção (ONU);Sistema Regional Interamericano (OEA)',
+'Direito Constitucional|alta|Direitos e garantias fundamentais;Direitos sociais;Nacionalidade;Cidadania e direitos políticos;Garantias constitucionais individuais (remédios);Garantias dos direitos coletivos, sociais e políticos;Organização do Estado;Administração Pública na Constituição;Poder Legislativo;Poder Executivo;Poder Judiciário;Funções essenciais à Justiça;Ordem social;ADCT',
+'Legislação da Defensoria Pública|alta|CF art. 5º;CF art. 37;CF art. 134;LC Federal 80/1994;EC 45/2004;EC 80/2014;Constituição do Estado da Paraíba (Defensoria);LC Estadual 205/2024;LC Estadual 58/2003',
+'Direitos dos Grupos Vulneráveis|media|ECA (Lei 8.069/1990);SINASE (Lei 12.594/2012);Pessoa idosa (Lei 10.741/2003);Pessoa com deficiência (CDPD, Lei 7.853/89, LBI 13.146/2015);Lei Maria da Penha (11.340/2006);Outras normas de proteção à mulher (Lei 12.845/2013);Pessoa em situação de rua',
+'Administração Pública Aplicada às Defensorias|media|Organizações formais modernas;Gestão pública e privada;Gestão da qualidade;Gestão de pessoas;Comunicação e redes organizacionais;Gestão de resultados;Processo organizacional;Gestão estratégica do Judiciário;Planejamento e diagnóstico (SWOT);Processo decisório;Governança e governabilidade;Gestão de riscos;Gestão por processos;Gestão por projetos;Gestão de contratos;Orçamento público;Governança pública;Integridade e compliance;Planejamento estratégico e transparência;LAI, LGPD e Lei 13.460/2017',
+'Direito do Consumidor|baixa|Direitos do consumidor;Relação de consumo;Responsabilidade civil (fato e vício);Práticas comerciais;Proteção contratual;Defesa do consumidor em juízo;Sistema Nacional de Defesa do Consumidor;CDC (Lei 8.078/1990);Jurisprudência (STF e STJ)',
+'Conhecimentos Jurídicos e Institucionais|baixa|Fundamentos constitucionais;Organização da DPE-PB;Atuação institucional;Princípios institucionais;Atuação extrajudicial;Ética institucional'];
+let S,view='dash',T,open={},nq='',nk='',CH=[];
+function init(){return{exam:'2027-02-28',hours:21,dmin:180,start:today(),theme:'',
+subjects:SEED.map(r=>{const[n,p,t]=r.split('|');return{id:uid(),name:n,prio:p,topics:t.split(';').map(x=>({id:uid(),name:x.trim(),st:0}))}}),
+sessions:[],qs:[],reviews:[],sims:[],notes:[],plan:{},goals:{wh:21,wq:120,mh:90,mq:500},
+tasks:[['Estudar a matéria do dia (3h líquidas)'],['Resolver questões e corrigir os erros'],['Fazer as revisões do dia']].map(x=>({id:uid(),text:x[0],rec:'d',date:today(),done:{}}))}}
+function load(){try{S=JSON.parse(localStorage.getItem('dpe'))}catch(e){}if(!S||!S.subjects)S=init();try{T=JSON.parse(localStorage.getItem('dpeT'))}catch(e){}if(!T)T={mode:'free',phase:'foco',n:0,run:false,t0:0,acc:0,type:'Teoria'}}
+const save=()=>{localStorage.setItem('dpe',JSON.stringify(S));localStorage.setItem('dpeT',JSON.stringify(T))};
+const subj=id=>S.subjects.find(s=>s.id==id),topic=(sid,tid)=>subj(sid)?.topics.find(t=>t.id==tid);
+const tname=(sid,tid)=>{const s=subj(sid),t=topic(sid,tid);return s?(esc(s.name)+(t?' › '+esc(t.name):'')):'(removida)'};
+const pct=s=>Math.round(s.topics.reduce((a,t)=>a+t.st,0)/(s.topics.length*4||1)*100);
+const allP=()=>{const t=S.subjects.flatMap(s=>s.topics);return Math.round(t.reduce((a,x)=>a+x.st,0)/(t.length*4||1)*100)};
+const sum=(a,b)=>S.sessions.filter(x=>x.date>=a&&x.date<=b).reduce((s,x)=>s+x.min,0);
+const hh=m=>(m/60).toFixed(1).replace('.',',')+'h';
+const Q=(f=()=>1)=>{const q=S.qs.filter(f);return{d:q.reduce((a,x)=>a+x.d,0),h:q.reduce((a,x)=>a+x.h,0)}};
+const ap=q=>q.d?Math.round(q.h/q.d*100):0;
+function streak(){const ds=[...new Set(S.sessions.map(x=>x.date))].sort();let best=0,r=0,p=null;ds.forEach(d=>{r=p&&addD(p,1)==d?r+1:1;best=Math.max(best,r);p=d});let c=0,d=ds.includes(today())?today():addD(today(),-1);while(ds.includes(d)){c++;d=addD(d,-1)}return{cur:c,best}}
+const dleft=()=>Math.ceil((new Date(S.exam+'T00:00')-new Date(today()+'T00:00'))/864e5);
+const cycIdx=()=>Math.max(0,Math.floor((new Date(today())-new Date(S.start))/864e5));
+const cycSub=(o=0)=>{const n=CYC[(cycIdx()+o)%13];return S.subjects.find(s=>s.name==n)};
+const due=()=>S.reviews.filter(r=>!r.done&&r.due<=today()).sort((a,b)=>a.due<b.due?-1:1);
+const opts=(l,sel)=>l.map(([v,t])=>`<option value="${v}" ${v==sel?'selected':''}>${esc(t)}</option>`).join('');
+const sopt=sel=>opts(S.subjects.map(s=>[s.id,s.name]),sel);
+const topt=(sid,sel)=>opts([['','(sem tópico)'],...(subj(sid)?.topics||[]).map(t=>[t.id,t.name])],sel);
+const bar=p=>`<div class=bar><i style="width:${p}%"></i></div>`;
+const tasksToday=()=>{const t=today(),wd=(new Date(t+'T12:00').getDay()+6)%7;return S.tasks.filter(k=>k.rec=='d'||(k.rec=='u'&&wd<5)||(k.rec=='s'&&new Date(k.date+'T12:00').getDay()==new Date(t+'T12:00').getDay())||(k.rec=='n'&&(k.date==t||(k.date<t&&!Object.keys(k.done).length))))};
+const BG=[['🚀','Primeira sessão',()=>S.sessions.length>=1],['⏱️','10 horas de estudo',()=>sum('0','9')>=600],['📚','50 horas',()=>sum('0','9')>=3000],['🏆','100 horas',()=>sum('0','9')>=6000],['🔥','7 dias seguidos',()=>streak().best>=7],['🌋','30 dias seguidos',()=>streak().best>=30],['✍️','100 questões',()=>Q().d>=100],['🎯','500 questões',()=>Q().d>=500],['🧠','1.000 questões',()=>Q().d>=1000],['📝','1º simulado',()=>S.sims.length>=1],['📈','5 simulados',()=>S.sims.length>=5],['✅','25% do edital',()=>allP()>=25],['🌟','50% do edital',()=>allP()>=50],['👑','100% do edital',()=>allP()>=100],['🎖️','80% de acerto (100+ questões)',()=>Q().d>=100&&ap(Q())>=80]];
+const reviewAdd=(sid,tid)=>{if(S.reviews.some(r=>r.tid==tid))return;[1,7,15,30].forEach(n=>S.reviews.push({id:uid(),sid,tid,step:n,due:addD(today(),n),done:false}))};
+const mv=(a,i,d)=>{const j=i+d;if(j<0||j>=a.length)return;[a[i],a[j]]=[a[j],a[i]]};
+function recalc(){const H=+S.hours||0,w={};S.subjects.forEach(s=>{const rem=s.topics.filter(t=>t.st<4).length;w[s.id]=PR[s.prio]*(0.5+rem/(s.topics.length||1))});const tot=Object.values(w).reduce((a,b)=>a+b,0)||1;S.plan={};S.subjects.forEach(s=>S.plan[s.id]=Math.round(H*w[s.id]/tot*2)/2)}
+function parseEd(txt){const out=[];let c=null;txt.split(/\r?\n/).map(l=>l.replace(/^[\s■•\-–*]+/,'').trim()).filter(Boolean).forEach(l=>{const m=l.match(/^(?:\d+[.)]\s+|(?:disciplina|matéria)\s*:?\s*)(.+)$/i);if(m||(/:$/.test(l)&&l.length<80)||(l===l.toUpperCase()&&l.length<70&&/[A-ZÁÉÍÓÚ]{3}/.test(l))){c={id:uid(),name:(m?m[1]:l).replace(/:$/,'').trim(),prio:'media',topics:[]};out.push(c)}else{if(!c){c={id:uid(),name:'Geral',prio:'media',topics:[]};out.push(c)}l.split(/;|\s*\|\s*/).map(x=>x.trim()).filter(Boolean).forEach(n=>c.topics.push({id:uid(),name:n,st:0}))}});return out}
+
+/* ===== HELPERS ===== */
+const P=['#0f5a55','#23917f','#f2a900','#ee6c5b','#7cc4b8','#2d4a6b','#b8c93a','#c9a27e','#8a9a98'];
+const PATH={home:'<path d="M3 11l9-8 9 8v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/>',book:'<path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2zM22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/>',cal:'<rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/>',check:'<circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/>',timer:'<circle cx="12" cy="13" r="8"/><path d="M12 9v4l2 2M9 2h6"/>',target:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/>',note:'<path d="M6 3h12a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H6zM10 8h5M10 12h5M3 7h3M3 12h3M3 17h3"/>',file:'<path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8zM14 3v5h5M9 13h6M9 17h4"/>',award:'<circle cx="12" cy="9" r="6"/><path d="m8.5 14-1.5 7 5-3 5 3-1.5-7"/>',chart:'<path d="M3 3v18h18M8 17v-5M13 17V7M18 17v-9"/>',gear:'<circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9 7 7M17 17l2.1 2.1M4.9 19.1 7 17M17 7l2.1-2.1"/>',bell:'<path d="M6 9a6 6 0 0 1 12 0c0 6 2 7 2 8H4c0-1 2-2 2-8M10 21h4"/>'};
+const ico=p=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${p}</svg>`;
+const hrsBy=()=>S.subjects.map((s,i)=>({n:s.name,m:S.sessions.filter(x=>x.sid==s.id).reduce((a,x)=>a+x.min,0),c:P[i%P.length]})).sort((a,b)=>b.m-a.m);
+function banners(){let h='';const d=dleft();
+if(d>=0&&d<=12){const w=S.subjects.filter(s=>{const q=Q(x=>x.sid==s.id);return q.d>=10&&ap(q)<60});h+=`<div class="ban red"><span style="font-size:22px">🚨</span><div><b>Reta final!</b> Faça simulados de 60 questões em 3h e revise todas as disciplinas.${w.length?' Abaixo de 60%: '+w.map(s=>esc(s.name)).join(', ')+'.':''}</div></div>`}
+if(S.sessions.length&&(!S.lastBackup||(new Date(today())-new Date(S.lastBackup))/864e5>7))h+=`<div class=ban><span style="font-size:22px">💾</span><div style="flex:1"><b>Faça um backup.</b> Seus dados ficam só neste aparelho.</div><button class=sm data-a="share">Enviar backup</button></div>`;
+return h}
+function checkNotif(){if(!S||!S.notif||typeof Notification=='undefined'||Notification.permission!='granted'||S.lastNotif==today())return;const n=new Date(),hm=String(n.getHours()).padStart(2,'0')+':'+String(n.getMinutes()).padStart(2,'0');if(hm<(S.ntime||'08:00'))return;const dr=due().length,tk=tasksToday().filter(k=>!k.done[today()]).length;if(!dr&&!tk)return;S.lastNotif=today();save();const o={body:dr+' revisão(ões) e '+tk+' tarefa(s) para hoje.',icon:'icon-192.png',tag:'dpe'};navigator.serviceWorker&&navigator.serviceWorker.ready.then(r=>r.showNotification('Hora de estudar 📘',o)).catch(()=>new Notification('Hora de estudar 📘',o))}
+setInterval(checkNotif,6e4);document.addEventListener('visibilitychange',()=>{if(!document.hidden)checkNotif()});
+/* ===== VIEWS ===== */
+const V={
+dash(){const t=today(),ws=wStart(),m=sum(t,t),mw=sum(ws,addD(ws,6)),p=allP(),cs=cycSub(),dr=due(),st=streak(),tk=tasksToday(),tkd=tk.filter(k=>k.done[t]).length,dm=[0,1,2,3,4,5,6].map(i=>sum(addD(ws,i),addD(ws,i))),mx=Math.max(60,...dm),hs=hrsBy(),tm=hs.reduce((a,x)=>a+x.m,0),rec=S.sessions.slice(-3).reverse();
+return banners()+`<div class=row style="margin-bottom:14px"><div><div class=mu>${new Date().toLocaleDateString('pt-BR',{weekday:'long',day:'numeric',month:'long'})}</div><h2 style="margin:0">Bora estudar!</h2></div><button class=ic data-a="go:tar" aria-label="Revisões e tarefas" style="border:0;position:relative;cursor:pointer">${ico(PATH.bell)}${dr.length?'<i style="position:absolute;top:8px;right:9px;width:9px;height:9px;border-radius:50%;background:var(--co)"></i>':''}</button></div>
+<div class="card hero"><div class=row style="flex-wrap:nowrap"><div><div class=mu>Faltam para a prova</div><div class=k style="font-size:50px">${Math.max(0,dleft())}<small style="font-size:16px;font-family:Figtree"> dias</small></div><div class=chips style="margin-top:10px"><span class=chip>🔥 ${st.cur} dias seguidos</span><span class=chip>⏱ ${hh(mw)} na semana</span></div></div><div class=ring style="--p:${p}"><b>${p}%</b></div></div></div>
+<div class=g><div class=card><div class=row><span class=mu>Meta do dia</span><span class=tag>${tkd}/${tk.length} tarefas</span></div><div class=k>${hh(m)} <small class=mu style="font-family:Figtree;font-size:14px">de ${hh(S.dmin)}</small></div>${bar(Math.min(100,m/S.dmin*100))}</div>
+<div class=card><div style="display:flex;gap:12px;align-items:center"><span class=ic>${ico(PATH.cal)}</span><div><div class=mu>Matéria do dia</div><b>${cs?esc(cs.name):'—'}</b></div></div><button class=btn style="margin-top:12px;width:100%" data-a="go:cron">Estudar agora</button></div></div>
+<div class=g style="margin-top:12px"><div class=card><h3>Onde seu tempo está indo</h3>${tm?`<div class=row style="flex-wrap:nowrap;gap:14px"><div style="width:120px;height:120px;flex:none;position:relative"><canvas id=cd></canvas><b class=ctr>${hh(tm)}</b></div><div style="flex:1;min-width:0">${hs.slice(0,4).map(x=>`<div class=row style="flex-wrap:nowrap;font-size:13px"><span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap"><i class=dot style="display:inline-block;background:${x.c}"></i> ${esc(x.n)}</span><b>${Math.round(x.m/tm*100)}%</b></div>`).join('')}</div></div>`:'<div class=mu>Registre sessões no cronômetro para ver a distribuição.</div>'}</div>
+<div class=card><h3>Sua semana</h3><div class=wk>${dm.map((v,i)=>`<div class="${addD(ws,i)==t?'t':''}"><i style="height:${Math.max(6,v/mx*100)}%"></i><span>${['S','T','Q','Q','S','S','D'][i]}</span></div>`).join('')}</div></div></div>
+<div class=card style="margin-top:12px"><h3>Revisões de hoje (${dr.length})</h3>${dr.slice(0,6).map(revRow).join('')||'<div class=mu>Nenhuma revisão pendente. Marque tópicos como “Teoria concluída” para agendá-las.</div>'}${dr.length>6?'<button class=sm data-a="go:tar">Ver todas</button>':''}</div>
+<div class=card><h3>Progresso por disciplina</h3>${S.subjects.map(s=>`<div class=row><span><i class="dot ${s.prio}" style="display:inline-block"></i> ${esc(s.name)}</span><b>${pct(s)}%</b></div>${bar(pct(s))}`).join('')}</div>
+<div class=card><h3>Atividade recente</h3>${rec.map(x=>`<div class=item><span class=ic>${ico(PATH.timer)}</span><span>${tname(x.sid,x.tid)}<div class=mu>${x.type}</div></span><small class=mu>${fd(x.date)} · ${x.min}min</small></div>`).join('')||'<div class=mu>Nada por aqui ainda.</div>'}</div>`},
+
+mat(){return `<div class=row><h2>Matérias e tópicos</h2><button class=btn data-a="addSub">+ Matéria</button></div>`+S.subjects.map((s,i)=>`<details class=card data-id="${s.id}" ${open[s.id]?'open':''}><summary><i class="dot ${s.prio}"></i><b>${esc(s.name)}</b><small>${pct(s)}%</small></summary>${bar(pct(s))}
+<div class=tools><select data-c="prio:${s.id}">${opts(Object.entries(PL),s.prio)}</select><button class=sm data-a="mvS:${i}:-1">↑</button><button class=sm data-a="mvS:${i}:1">↓</button><button class=sm data-a="edS:${s.id}">Renomear</button><button class="sm red" data-a="delS:${s.id}">Excluir</button></div>
+${s.topics.map((t,j)=>`<div class=top><span>${esc(t.name)}</span><span class=rd title="Leituras da lei/teoria"><button class=sm data-a="rd:${s.id}:${t.id}:-1">−</button><span class=tag>📖 ${t.reads||0}</span><button class=sm data-a="rd:${s.id}:${t.id}:1">+</button></span><select data-c="st:${s.id}:${t.id}">${opts(ST.map((x,k)=>[k,x]),t.st)}</select><button class=sm data-a="mvT:${s.id}:${j}:-1">↑</button><button class=sm data-a="mvT:${s.id}:${j}:1">↓</button><button class=sm data-a="edT:${s.id}:${t.id}">✎</button><button class="sm red" data-a="delT:${s.id}:${t.id}">✕</button></div>`).join('')}
+<div class=f><input id="nt-${s.id}" placeholder="Novo tópico"><button class=btn data-a="addT:${s.id}" style="flex:0 0 auto">Adicionar</button></div></details>`).join('')},
+
+plano(){if(!Object.keys(S.plan).length)recalc();const ws=wStart(),dn={};S.sessions.filter(x=>x.date>=ws).forEach(x=>dn[x.sid]=(dn[x.sid]||0)+x.min/60);const tot=S.subjects.reduce((a,s)=>a+(+S.plan[s.id]||0),0);
+return `<h2>Plano semanal</h2><div class=card><div class=f><label>Horas disponíveis na semana<input type=number min=1 step=0.5 value="${S.hours}" data-c="hrs"></label><button class=btn data-a="recalc" style="flex:0 0 auto;align-self:end">Distribuir automaticamente</button></div>
+<div class=mu>A distribuição considera a prioridade e o quanto ainda falta de cada matéria. Ajuste as horas manualmente se quiser.</div></div>
+<div class=card><table><tr><th>Matéria</th><th>Plano (h)</th><th>Feito</th></tr>${S.subjects.map(s=>{const d=dn[s.id]||0,p=+S.plan[s.id]||0;return `<tr><td><i class="dot ${s.prio}" style="display:inline-block"></i> ${esc(s.name)}${bar(p?Math.min(100,d/p*100):0)}</td><td><input type=number min=0 step=0.5 style="width:70px" value="${p}" data-c="pl:${s.id}"></td><td>${d.toFixed(1).replace('.',',')}h</td></tr>`}).join('')}</table>
+<div class="mu ${tot>S.hours?'red':''}" style="margin-top:8px">Total planejado: ${tot}h de ${S.hours}h disponíveis</div></div>
+<div class=card><h3>Próximos 7 dias (ciclo de 13 dias do plano)</h3><div class=tl>${[0,1,2,3,4,5,6].map(i=>{const d=addD(today(),i),n=CYC[(cycIdx()+i)%13];return `<div class="item ${i?'':'now'}"><b style="width:90px">${['Dom','Seg','Ter','Qua','Qui','Sex','Sáb'][new Date(d+'T12:00').getDay()]} ${fd(d)}</b><span>${esc(n)}</span></div>`}).join('')}</div></div>`},
+
+tar(){const t=today(),tk=tasksToday(),dr=due(),up=S.reviews.filter(r=>!r.done&&r.due>t).sort((a,b)=>a.due<b.due?-1:1).slice(0,10);
+return `<h2>Tarefas do dia</h2><div class=card>${tk.map(k=>`<div class="item ${k.done[t]?'done':''}"><input type=checkbox ${k.done[t]?'checked':''} data-c="tk:${k.id}"><span>${esc(k.text)} ${k.rec!='n'?`<small class=tag>${{d:'diária',u:'dias úteis',s:'semanal'}[k.rec]}</small>`:''}</span><button class="sm red" data-a="delK:${k.id}">✕</button></div>`).join('')||'<div class=mu>Sem tarefas hoje.</div>'}
+<div class=f><input id=nk placeholder="Nova tarefa"><select id=nkr><option value=n>Só hoje</option><option value=d>Todo dia</option><option value=u>Dias úteis</option><option value=s>Toda semana</option></select><button class=btn data-a="addK" style="flex:0 0 auto">Adicionar</button></div></div>
+<div class=card><h3>🔁 Fila de revisões (${dr.length})</h3>${dr.map(revRow).join('')||'<div class=mu>Nada pendente. 🎉</div>'}</div>
+<div class=card><h3>Próximas revisões</h3>${up.map(r=>`<div class=item><span>${tname(r.sid,r.tid)} <small class=tag>D+${r.step}</small></span><small class=mu>${fd(r.due)}</small></div>`).join('')||'<div class=mu>Sem revisões agendadas.</div>'}</div>`},
+
+cron(){const sid=T.sid||S.subjects[0]?.id;const pm=T.mode=='pomo';
+return `<h2>Estudar</h2><div class=card><div class=clock id=clk>${clockTxt()}</div><div class="mu" id=ph style="text-align:center">${pm?(T.phase=='pausa'?'☕ Pausa':'🎯 Foco')+' · bloco '+(T.n+1):'Cronômetro livre'}</div>
+<div class=seg><button class="sm ${!pm?'on':''}" data-a="tmode:free">Livre</button><button class="sm ${pm?'on':''}" data-a="tmode:pomo">Pomodoro 25/5</button></div>
+<div class=f><select id=ts data-c="ft:tt">${sopt(sid)}</select><select id=tt>${topt(sid,T.tid)}</select><select id=ty>${opts(TY.map(x=>[x,x]),T.type)}</select></div>
+<div class=seg><button class=btn data-a="tgo" id=tgo>${T.run?'⏸ Pausar':'▶ Iniciar'}</button><button class=sm data-a="tfin">✔ Finalizar e salvar</button></div></div>
+<div class=card><h3>Registrar sessão manualmente</h3><div class=f><input type=date id=md value="${today()}"><select id=ms data-c="ft:mt">${sopt(sid)}</select><select id=mt>${topt(sid)}</select><select id=my>${opts(TY.map(x=>[x,x]),'Teoria')}</select><input type=number id=mm min=1 placeholder="Minutos"><button class=btn data-a="addSes" style="flex:0 0 auto">Salvar</button></div><div class=chips>${[25,50,90,120].map(m=>`<button class=sm data-a="chip:${m}">${m} min</button>`).join('')}</div></div>
+<div class=card><h3>Últimas sessões</h3>${S.sessions.slice(-8).reverse().map(x=>`<div class=item><span>${tname(x.sid,x.tid)} <small class=tag>${x.type}</small></span><small class=mu>${fd(x.date)} · ${x.min}min</small><button class="sm red" data-a="delSes:${x.id}">✕</button></div>`).join('')||'<div class=mu>Nenhuma sessão ainda.</div>'}</div>`},
+
+quest(){const wk=S.subjects.map(s=>({s,q:Q(x=>x.sid==s.id)})).filter(x=>x.q.d>=1),weak=wk.filter(x=>x.q.d>=10&&ap(x.q)<70).sort((a,b)=>ap(a.q)-ap(b.q));
+const tw={};S.qs.filter(x=>x.tid).forEach(x=>{(tw[x.tid]=tw[x.tid]||{sid:x.sid,d:0,h:0});tw[x.tid].d+=x.d;tw[x.tid].h+=x.h});const twl=Object.entries(tw).filter(([k,v])=>v.d>=5&&v.h/v.d<.7).sort((a,b)=>a[1].h/a[1].d-b[1].h/b[1].d).slice(0,6);
+const sid=S.subjects[0]?.id;
+return `<h2>Questões</h2><div class=card><div class=f><input type=date id=qd value="${today()}"><select id=qs data-c="ft:qt">${sopt(sid)}</select><select id=qt>${topt(sid)}</select><input type=number id=qn min=1 placeholder="Feitas"><input type=number id=qh min=0 placeholder="Acertos"><button class=btn data-a="addQ" style="flex:0 0 auto">Registrar</button></div></div>
+<div class=card><h3>Desempenho geral: ${ap(Q())}% <small class=mu>(${Q().h}/${Q().d})</small></h3><canvas id=cq></canvas></div>
+<div class=card><h3>⚠️ Pontos fracos</h3>${weak.map(x=>`<div class=item><span>${esc(x.s.name)}</span><b class=red>${ap(x.q)}%</b></div>`).join('')+twl.map(([k,v])=>`<div class=item><span>${tname(v.sid,k)}</span><b class=red>${Math.round(v.h/v.d*100)}%</b></div>`).join('')||'<div class=mu>Sem pontos fracos detectados (precisa de 10+ questões por matéria ou 5+ por tópico, abaixo de 70%).</div>'}</div>
+<div class=card><h3>Histórico</h3>${S.qs.slice(-8).reverse().map(x=>`<div class=item><span>${tname(x.sid,x.tid)}</span><small class=mu>${fd(x.date)} · ${x.h}/${x.d}</small><button class="sm red" data-a="delQ:${x.id}">✕</button></div>`).join('')||'<div class=mu>Nada registrado.</div>'}</div>`},
+
+cad(){const sid=S.subjects[0]?.id;return `<h2>Caderno de erros e anotações</h2><div class=card><div class=f><select id=ck>${opts([['erro','Erro'],['nota','Anotação']],'erro')}</select><select id=cs data-c="ft:ct">${sopt(sid)}</select><select id=ct>${topt(sid)}</select><select id=cr>${opts([['','Motivo (erros)'],['Desconhecimento da lei','Desconhecimento da lei'],['Falta de compreensão','Falta de compreensão'],['Confusão entre conceitos','Confusão entre conceitos'],['Desatenção','Desatenção']],'')}</select><input id=cl placeholder="Link da questão (opcional)"></div><textarea id=cx placeholder="Descreva o erro, o conceito ou dispositivo correto, ou sua anotação"></textarea><div class=f><button class=btn data-a="addN">Salvar</button></div></div>
+<div class=f><input id=nq placeholder="🔍 Buscar..." value="${esc(nq)}"><select data-c="nk">${opts([['','Tudo'],['erro','Erros'],['refazer','Erros a refazer'],['nota','Anotações']],nk)}</select></div><div id=nl>${nlist()}</div>`},
+
+sim(){const sc=S.sims;return `<h2>Simulados</h2><div class=card><div class=mu>Nota ponderada = acertos gerais (×1) + acertos específicos (×2), máximo 100.</div><div class=f><input type=date id=sd value="${today()}"><input type=number id=sg min=0 max=20 placeholder="Gerais (de 20)"><input type=number id=se min=0 max=40 placeholder="Específicos (de 40)"><input type=number id=st min=1 placeholder="Tempo (min)"><button class=btn data-a="addSim" style="flex:0 0 auto">Registrar</button></div></div>
+<div class=card><h3>Evolução</h3><canvas id=cs></canvas></div><div class=card>${sc.slice().reverse().map(x=>`<div class=item><span><b>${x.g+2*x.e}/100</b> <small class=tag>G ${x.g}/20</small> <small class=tag>E ${x.e}/40</small></span><small class=mu>${fd(x.date)} · ${x.t}min</small><button class="sm red" data-a="delSim:${x.id}">✕</button></div>`).join('')||'<div class=mu>Nenhum simulado registrado.</div>'}</div>`},
+
+metas(){const t=today(),ws=wStart(),ms=t.slice(0,8)+'01',g=S.goals,mq=Q(x=>x.date>=ms),wq=Q(x=>x.date>=ws);
+const row=(l,v,m,u)=>`<div class=row><span>${l}</span><b>${u=='h'?(v/60).toFixed(1):v}/${m}${u=='h'?'h':''}</b></div>${bar(Math.min(100,(u=='h'?v/60:v)/m*100))}`;
+return `<h2>Metas e conquistas</h2><div class=card>${row('Horas na semana',sum(ws,addD(ws,6)),g.wh,'h')}${row('Questões na semana',wq.d,g.wq)}${row('Horas no mês',sum(ms,t),g.mh,'h')}${row('Questões no mês',mq.d,g.mq)}</div>
+<div class=card><h3>Definir metas</h3><div class=f><label>Horas/semana<input type=number data-c="g:wh" value="${g.wh}"></label><label>Questões/semana<input type=number data-c="g:wq" value="${g.wq}"></label><label>Horas/mês<input type=number data-c="g:mh" value="${g.mh}"></label><label>Questões/mês<input type=number data-c="g:mq" value="${g.mq}"></label></div></div>
+<div class=card><h3>Conquistas (${BG.filter(b=>b[2]()).length}/${BG.length})</h3><div class=bd>${BG.map(b=>`<div class="${b[2]()?'':'off'}"><b>${b[0]}</b>${b[1]}</div>`).join('')}</div></div>`},
+
+graf(){const ms={},base=wStart(addD(today(),-7*16));S.sessions.forEach(x=>ms[x.date]=(ms[x.date]||0)+x.min);let h='';for(let i=0;i<119;i++){const d=addD(base,i),m=ms[d]||0;h+=`<i class="${d>today()?'fu':m>=180?'l4':m>=120?'l3':m>=60?'l2':m>0?'l1':''}" title="${fd(d)}: ${m}min"></i>`}
+return `<h2>Gráficos</h2><div class=card><h3>Horas por disciplina</h3><canvas id=g1></canvas></div><div class=card><h3>Horas por semana (8 semanas)</h3><canvas id=g2></canvas></div><div class=card><h3>Dias estudados (17 semanas)</h3><div class=heat>${h}</div><div class=mu style="margin-top:6px">Cores: 1–59 min, 60–119, 120–179, 180+ min</div></div>`},
+
+dados(){return `<h2>Ajustes e dados</h2><div class=card><div class=f><label>Data da prova<input type=date value="${S.exam}" data-c="exam"></label><label>Meta diária (min)<input type=number value="${S.dmin}" data-c="dmin"></label><label>Tema<select data-c="theme">${opts([['','Automático'],['light','Claro'],['dark','Escuro']],S.theme)}</select></label></div></div>
+<div class=card><h3>Backup</h3><div class=mu>Seus dados ficam só neste aparelho. Exporte com frequência.</div><div class=f><button class=btn data-a="exp">⬇ Exportar backup (JSON)</button><button class=btn data-a="share">📤 Enviar (Drive, WhatsApp…)</button><button class=btn data-a="imp">⬆ Importar backup</button><input type=file id=fi accept=".json,application/json" hidden></div></div>
+<div class=card><h3>Lembretes</h3><div class=mu>Avisa das revisões e tarefas do dia enquanto o app estiver aberto (inclusive em segundo plano, quando o celular permitir). Com o app totalmente fechado, não há aviso: isso exigiria um servidor.</div><div class=f><label>Horário<input type=time value="${S.ntime||'08:00'}" data-c="ntime"></label><button class=btn data-a="notif" style="align-self:end">${S.notif?'Desativar lembretes':'Ativar lembretes'}</button></div></div>
+<div class=card><h3>Importar novo edital (texto)</h3><div class=mu>Cole o conteúdo: disciplinas em linhas como “1. Nome” ou “Nome:” e tópicos nas linhas seguintes (separe por ponto e vírgula).</div><textarea id=ed placeholder="1. Língua Portuguesa&#10;Interpretação; Crase; Pontuação&#10;2. Direito Constitucional&#10;Direitos fundamentais; Remédios constitucionais"></textarea><div class=f><button class=btn data-a="edAdd">Adicionar às matérias</button><button class="sm red" data-a="edRep">Substituir tudo</button></div></div>
+<div class=card><button class="sm red" data-a="reset">Apagar todos os dados</button></div>`}
+};
+const NAV=[['dash','home','Início'],['mat','book','Matérias'],['plano','cal','Plano'],['tar','check','Tarefas'],['cron','timer','Estudar'],['quest','target','Questões'],['cad','note','Caderno'],['sim','file','Simulados'],['metas','award','Metas'],['graf','chart','Gráficos'],['dados','gear','Ajustes']];
+const cnt=id=>id=='tar'?due().length:id=='cad'?S.notes.filter(n=>n.kind=='erro'&&!n.redo).length:0;
+function revRow(r){return `<div class=item><input type=checkbox data-c="rv:${r.id}"><span>${tname(r.sid,r.tid)} <small class=tag>D+${r.step}</small></span><small class="mu ${r.due<today()?'red':''}">${fd(r.due)}</small></div>`}
+function nlist(){const q=nq.toLowerCase();return S.notes.filter(n=>(nk=='refazer'?(n.kind=='erro'&&!n.redo):(!nk||n.kind==nk))&&(!q||(n.text+' '+tname(n.sid,n.tid)+' '+n.reason).toLowerCase().includes(q))).slice().reverse().map(n=>`<div class=card><div class=row><span><span class=tag>${n.kind=='erro'?'❌ Erro':'📝 Nota'}</span> ${n.reason?`<span class=tag>${esc(n.reason)}</span>`:''}</span><small class=mu>${fd(n.date)}</small></div><div class=mu>${tname(n.sid,n.tid)}</div><div style="white-space:pre-wrap;margin:6px 0">${esc(n.text)}</div>${n.link&&/^https?:\/\//i.test(n.link)?`<a href="${esc(n.link)}" target=_blank rel=noopener>🔗 Abrir questão</a> `:''}${n.kind=='erro'?`<button class=sm data-a="redo:${n.id}">${n.redo?'↩ Marcar para refazer':'✔ Já refiz'}</button> `:''}<button class="sm red" data-a="delN:${n.id}">Excluir</button></div>`).join('')||'<div class=mu>Nada encontrado.</div>'}
+
+/* ===== TIMER ===== */
+const el=()=>T.acc+(T.run?Date.now()-T.t0:0),target=()=>T.mode=='pomo'?(T.phase=='foco'?25:(T.n%4==3?15:5))*6e4:0;
+const mmss=ms=>{const s=Math.max(0,Math.floor(ms/1e3));return String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0')};
+const clockTxt=()=>T.mode=='pomo'?mmss(target()-el()):mmss(el());
+const readSel=()=>{if($('#ts')){T.sid=$('#ts').value;T.tid=$('#tt').value;T.type=$('#ty').value}};
+const addSes=(sid,tid,min,type,date=today())=>{if(min>0)S.sessions.push({id:uid(),date,sid,tid,min,type})};
+setInterval(()=>{if(!T.run)return;if(T.mode=='pomo'&&el()>=target()){if(T.phase=='foco'){addSes(T.sid,T.tid,25,T.type);T.n++;T.phase='pausa'}else T.phase='foco';T.acc=0;T.t0=Date.now();navigator.vibrate&&navigator.vibrate([300,150,300]);save();if(view=='cron')render();return}
+const c=$('#clk');if(c&&view=='cron')c.textContent=clockTxt()},500);
+
+/* ===== ACTIONS ===== */
+const A={
+go:v=>{view=v;render()},
+addSub:()=>{const n=prompt('Nome da nova matéria:');if(n){S.subjects.push({id:uid(),name:n,prio:'media',topics:[]});}},
+edS:id=>{const s=subj(id),n=prompt('Novo nome:',s.name);if(n)s.name=n},
+delS:id=>{if(confirm('Excluir esta matéria e seus tópicos?'))S.subjects=S.subjects.filter(s=>s.id!=id)},
+mvS:(i,d)=>mv(S.subjects,+i,+d),
+addT:id=>{const v=$('#nt-'+id).value.trim();if(v){subj(id).topics.push({id:uid(),name:v,st:0});open[id]=1}},
+edT:(sid,tid)=>{const t=topic(sid,tid),n=prompt('Novo nome:',t.name);if(n)t.name=n},
+delT:(sid,tid)=>{if(confirm('Excluir tópico?'))subj(sid).topics=subj(sid).topics.filter(t=>t.id!=tid)},
+mvT:(sid,j,d)=>mv(subj(sid).topics,+j,+d),
+rd:(sid,tid,d)=>{const t=topic(sid,tid);t.reads=Math.max(0,(t.reads||0)+ +d)},
+recalc:()=>recalc(),
+addK:()=>{const v=$('#nk').value.trim();if(v)S.tasks.push({id:uid(),text:v,rec:$('#nkr').value,date:today(),done:{}})},
+delK:id=>{S.tasks=S.tasks.filter(k=>k.id!=id)},
+chip:m=>{$('#mm').value=m;return 1},
+tmode:m=>{if(T.run)return;T.mode=m;T.phase='foco';T.acc=0},
+tgo:()=>{readSel();if(T.run){T.acc=el();T.run=false}else{T.t0=Date.now();T.run=true}},
+tfin:()=>{readSel();let m=Math.round(el()/6e4);if(m<1&&el()>=3e4)m=1;if(T.mode!='pomo'||T.phase=='foco')addSes(T.sid,T.tid,m,T.type);T.run=false;T.acc=0;T.phase='foco'},
+addSes:()=>{const m=+$('#mm').value;if(m>0)addSes($('#ms').value,$('#mt').value,m,$('#my').value,$('#md').value||today())},
+delSes:id=>{S.sessions=S.sessions.filter(x=>x.id!=id)},
+addQ:()=>{const d=+$('#qn').value,h=+$('#qh').value;if(d>0&&h>=0&&h<=d)S.qs.push({id:uid(),date:$('#qd').value||today(),sid:$('#qs').value,tid:$('#qt').value,d,h});else alert('Informe questões feitas e acertos (acertos ≤ feitas).')},
+delQ:id=>{S.qs=S.qs.filter(x=>x.id!=id)},
+addN:()=>{const x=$('#cx').value.trim();if(x)S.notes.push({id:uid(),kind:$('#ck').value,sid:$('#cs').value,tid:$('#ct').value,reason:$('#cr').value,text:x,link:$('#cl').value.trim(),date:today()})},
+delN:id=>{S.notes=S.notes.filter(x=>x.id!=id)},
+redo:id=>{const n=S.notes.find(x=>x.id==id);n.redo=!n.redo},
+addSim:()=>{const g=+$('#sg').value,e=+$('#se').value,t=+$('#st').value;if(g>=0&&g<=20&&e>=0&&e<=40&&$('#sg').value!==''&&$('#se').value!=='')S.sims.push({id:uid(),date:$('#sd').value||today(),g,e,t});else alert('Gerais de 0 a 20 e específicos de 0 a 40.')},
+delSim:id=>{S.sims=S.sims.filter(x=>x.id!=id)},
+exp:()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(S,null,1)],{type:'application/json'}));a.download='backup-dpe-'+today()+'.json';a.click();S.lastBackup=today()},
+imp:()=>{$('#fi').click();return 1},
+share:()=>{const f=new File([JSON.stringify(S,null,1)],'backup-dpe-'+today()+'.json',{type:'application/json'});S.lastBackup=today();save();if(navigator.canShare&&navigator.canShare({files:[f]}))navigator.share({files:[f],title:'Backup Estudos DPE/PB'}).catch(()=>{});else A.exp();return 1},
+notif:()=>{if(S.notif){S.notif=false;return}if(typeof Notification=='undefined'){alert('Este navegador não suporta notificações.');return}Notification.requestPermission().then(p=>{S.notif=p=='granted';save();render();if(p!='granted')alert('Permissão negada. Libere as notificações nas configurações do navegador.');else checkNotif()});return 1},
+edAdd:()=>{const r=parseEd($('#ed').value);if(!r.length)return alert('Nada para importar.');S.subjects.push(...r)},
+edRep:()=>{const r=parseEd($('#ed').value);if(r.length&&confirm('Substituir todas as matérias atuais? O progresso dos tópicos será perdido.'))S.subjects=r},
+reset:()=>{if(confirm('Apagar TODOS os dados deste aparelho?')&&confirm('Tem certeza? Isso não pode ser desfeito.')){localStorage.removeItem('dpe');localStorage.removeItem('dpeT');load();S=init()}}
+};
+const C={
+prio:(v,id)=>subj(id).prio=v,
+st:(v,sid,tid)=>{const t=topic(sid,tid);t.st=+v;if(t.st>=2)reviewAdd(sid,tid)},
+ntime:v=>{S.ntime=v},hrs:v=>{S.hours=+v||1;recalc()},pl:(v,id)=>{S.plan[id]=+v||0},
+exam:v=>{if(v)S.exam=v},dmin:v=>S.dmin=+v||60,theme:v=>{S.theme=v;applyTheme()},
+tk:(v,id,b)=>{const k=S.tasks.find(x=>x.id==id);if(b.checked)k.done[today()]=1;else delete k.done[today()]},
+rv:(v,id,b)=>{S.reviews.find(r=>r.id==id).done=true},
+g:(v,k)=>S.goals[k]=+v||1,nk:v=>{nk=v},
+ft:(v,tid)=>{$('#'+tid).innerHTML=topt(v);return 1}
+};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b)return;const[a,...p]=b.dataset.a.split(':');const r=A[a]&&A[a](...p,b);save();if(r!==1)render()});
+document.addEventListener('change',e=>{const b=e.target.closest('[data-c]');if(!b)return;if(b.id=='fi')return;const[a,...p]=b.dataset.c.split(':');const r=C[a]&&C[a](b.value,...p,b);save();if(r!==1)render()});
+document.addEventListener('change',e=>{if(e.target.id!='fi'||!e.target.files[0])return;const f=new FileReader();f.onload=()=>{try{const d=JSON.parse(f.result);if(!d.subjects)throw 0;S=d;save();render();alert('Backup importado!')}catch(x){alert('Arquivo de backup inválido.')}};f.readAsText(e.target.files[0])});
+document.addEventListener('input',e=>{if(e.target.id=='nq'){nq=e.target.value;$('#nl').innerHTML=nlist()}});
+document.addEventListener('toggle',e=>{const d=e.target;if(d.dataset&&d.dataset.id)open[d.dataset.id]=d.open},true);
+
+/* ===== RENDER ===== */
+function applyTheme(){document.documentElement.dataset.theme=S.theme||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light')}
+function render(){applyTheme();$('#nav').innerHTML='<b>Estudos DPE/PB</b><small>Técnico da Defensoria</small>'+NAV.map(n=>`<button class="${n[0]==view?'on':''}" data-a="go:${n[0]}">${ico(PATH[n[1]])}${n[2]}${cnt(n[0])?`<em>${cnt(n[0])}</em>`:''}</button>`).join('');
+$('#main').innerHTML=V[view]();CH.forEach(c=>c.destroy());CH=[];if(typeof Chart=='undefined')return;
+const col=getComputedStyle(document.documentElement).getPropertyValue('--mu'),mk=(id,cfg)=>{const c=$('#'+id);if(!c)return;Chart.defaults.color=col;Chart.defaults.font.family='Figtree';CH.push(new Chart(c,cfg))};
+if(view=='dash'){const hs=hrsBy();if(hs.some(x=>x.m))mk('cd',{type:'doughnut',data:{datasets:[{data:hs.map(x=>x.m),backgroundColor:hs.map(x=>x.c),borderWidth:0}]},options:{cutout:'72%',maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{enabled:false}}}})}
+if(view=='graf'){const m=S.subjects.map(s=>S.sessions.filter(x=>x.sid==s.id).reduce((a,x)=>a+x.min,0)/60);mk('g1',{type:'doughnut',data:{labels:S.subjects.map(s=>s.name),datasets:[{data:m,backgroundColor:P}]},options:{plugins:{legend:{position:'bottom'}}}});
+const w=[...Array(8)].map((_,i)=>wStart(addD(today(),-7*(7-i))));mk('g2',{type:'bar',data:{labels:w.map(fd),datasets:[{label:'Horas',data:w.map(d=>+(sum(d,addD(d,6))/60).toFixed(1)),backgroundColor:'#23917f',borderRadius:8}]},options:{plugins:{legend:{display:false}}}})}
+if(view=='quest')mk('cq',{type:'bar',data:{labels:S.subjects.map(s=>s.name.slice(0,16)),datasets:[{label:'% acerto',data:S.subjects.map(s=>ap(Q(x=>x.sid==s.id))),backgroundColor:S.subjects.map(s=>{const a=ap(Q(x=>x.sid==s.id));return a>=70?'#10b981':a>=60?'#f59e0b':'#ef4444'}),borderRadius:8}]},options:{scales:{y:{min:0,max:100}},plugins:{legend:{display:false}}}});
+if(view=='sim')mk('cs',{type:'line',data:{labels:S.sims.map(x=>fd(x.date)),datasets:[{label:'Nota (0–100)',data:S.sims.map(x=>x.g+2*x.e),borderColor:'#0f5a55',backgroundColor:'rgba(15,90,85,.15)',fill:true,tension:.3}]},options:{scales:{y:{min:0,max:100}}}})}
+load();
+if(T.run&&T.mode=='pomo'&&el()>=target()){T.run=false;T.acc=0}
+render();save();
+/* PWA */
+if('serviceWorker' in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js').catch(()=>{});
+checkNotif();
+</script>
+</body>
+</html>
